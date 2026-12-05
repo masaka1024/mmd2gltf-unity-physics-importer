@@ -6,7 +6,7 @@
 
 ## 正本
 
-https://github.com/masaka1024/mmd2gltf-gui/blob/v1.2.0/mmd2gltf/extrasMmd_schema.md
+https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/extrasMmd_schema.md
 
 物理（剛体・ジョイント）の変換済みビュー `physicsGltf` については、
 同リポジトリの `mmd2gltf/physicsGltf_schema.md` を参照してください。

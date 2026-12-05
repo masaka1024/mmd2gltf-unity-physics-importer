@@ -1,7 +1,7 @@
 # Unity / lilToon への写し方
 
 `extras.mmd` の**データの意味**は
-[エクスポーター側の仕様書](https://github.com/masaka1024/mmd2gltf-gui/blob/v1.2.0/mmd2gltf/extrasMmd_schema.md)
+[エクスポーター側の仕様書](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/extrasMmd_schema.md)
 が正本です。このファイルは、それを **Unity（URP + lilToon）でどう実装したか**を
 記録します。仕様ではなく実装事項なので、エクスポーター側には持ち込みません。
 
@@ -71,7 +71,7 @@
 
 MMD/Bullet の設定を PhysX へ持ち込むときに実際につまずいた点の記録。
 データの意味は
-[エクスポーター側の仕様書](https://github.com/masaka1024/mmd2gltf-gui/blob/v1.2.0/mmd2gltf/physicsGltf_schema.md)
+[エクスポーター側の仕様書](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/physicsGltf_schema.md)
 が正本で、ここに書くのは Unity 側の実装事情。
 
 ### まず `physicsGltf` を使う
