@@ -1,0 +1,32 @@
+name: sync
+
+# 同梱エンジン (Assets/MMD_Scripts/MmdPhysics) が正本 mmd2gltf-cs-physics と一致しているかを
+# 正本側の SyncGuard で検査する。コメント・空白・BOM の差は許す。
+# 正本側だけが変わった場合は、正本リポの ci.yml (毎日実行) が拾う。
+on:
+  push:
+    branches: [main]
+    paths: ['Assets/MMD_Scripts/MmdPhysics/**', '.github/workflows/sync.yml']
+  pull_request:
+    paths: ['Assets/MMD_Scripts/MmdPhysics/**', '.github/workflows/sync.yml']
+  workflow_dispatch:
+
+jobs:
+  syncguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: unity
+      - uses: actions/checkout@v4
+        with:
+          repository: masaka1024/mmd2gltf-cs-physics
+          path: physics
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: SyncGuard (正本 ↔ このリポの複製)
+        env:
+          MMD_ENGINE_COPIES: ${{ github.workspace }}/unity/Assets/MMD_Scripts/MmdPhysics
+          SYNCGUARD_STRICT: '1'
+        run: dotnet run -c Release --project physics/tools/syncguard
