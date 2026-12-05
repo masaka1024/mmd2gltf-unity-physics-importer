@@ -286,6 +286,8 @@ The tool started by creating dedicated rigid-body objects and writing their pose
 
 Physics results are written back to bones in **`LateUpdate`**. Writing in `FixedUpdate` lets the Animator overwrite them every frame whenever the clip has curves for secondary-animation bones — even constant rest-pose keys are enough to hide the physics completely.
 
+`extras.mmd`: implements [schema V1.2.0](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/extrasMmd_schema.md) (does not use `bones`, added in V1.3.0; V1.3.0 output loads as is).
+
 ---
 
 ## Credits

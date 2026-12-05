@@ -303,6 +303,8 @@ GUI に 49 個の調整スライダー（ばね・減衰・ソフトリミット
 
 物理結果のボーンへの書き戻しは **`LateUpdate`** で行います。`FixedUpdate` で書くと、揺れ物ボーンにカーブを持つ AnimationClip では Animator に毎フレーム上書きされ、物理が一切見えなくなるためです（レストポーズの定数キーだけでも起きます）。
 
+`extras.mmd` は [スキーマ V1.2.0](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/extrasMmd_schema.md) を実装しています（V1.3.0 で増えた `bones` は使いません。V1.3.0 の出力もそのまま読めます）。
+
 ---
 
 ## クレジット
