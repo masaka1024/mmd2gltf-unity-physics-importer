@@ -16,8 +16,8 @@ namespace BulletPhysics
         public Vec3 PositionWorldB;   // B 上の接触点
         public Vec3 LocalPointA;      // A ローカルの接触点 (Refresh 再投影用)
         public Vec3 LocalPointB;      // B ローカルの接触点 (Refresh 再投影用)
-        public Vec3 Normal;           // B から A へ向かう単位法線
-        public float Distance;        // 負値 = 貫入量
+        public Vec3 Normal;           // A から B へ向かう単位法線 (Bullet の m_normalWorldOnB とは逆向き)
+        public float Distance;        // (worldB - worldA)·Normal。正 = すき間、負 = 貫入量
 
         /// <summary>★タスク68: このフレームのナローフェーズが「この点はまだ在る」と
         /// 確認したか。Refresh の頭で false に落とし、AddPoint が
@@ -98,6 +98,9 @@ namespace BulletPhysics
         ///   **別スロットに入るだけで幻を置換できない**。
         ///   幻の d はそのまま接触 rhs に載る: NormalBias = -d*erp/dt = 0.2*0.66*60 = 7.9。
         ///   定常窓の接触行の 14% (22/154) がこの幻だった。
+        ///   ★この実測は Refresh の符号が逆だった頃のもの (Issue #4 で修正)。逆なら 0.66 の
+        ///     すき間が d = -0.66 に見えるので、この症状は符号の誤りで説明できる可能性がある。
+        ///     修正後にこの番人がまだ要るかは未検証。
         ///
         /// ★タスク68 で **鮮度条件つき** に限定した。破棄の対象は
         ///   「そのフレームのナローフェーズに確認されなかった点」だけ (ContactPoint.ConfirmedThisStep)。
@@ -108,6 +111,8 @@ namespace BulletPhysics
         public static bool SymmetricBreakingDistance = true;   // ★完全セットv1 で既定ON (2026-08-23)
 
         // btPersistentManifold::refreshContactPoints の移植。
+        // ★Bullet の式は (A - B)·n だが、あちらの法線は B→A。当エンジンは A→B なので
+        //   (B - A)·n になる。以前は式だけ写していて符号が逆だった (Issue #4)。
         private void RefreshBullet()
         {
             float thr = BreakingThreshold;
@@ -117,14 +122,14 @@ namespace BulletPhysics
                 var cp = Points[i];
                 var worldA = BodyA.WorldTransform.TransformPoint(cp.LocalPointA);
                 var worldB = BodyB.WorldTransform.TransformPoint(cp.LocalPointB);
-                float d = (worldA - worldB).Dot(cp.Normal);
+                float d = (worldB - worldA).Dot(cp.Normal);
                 cp.PositionWorldA = worldA;
                 cp.PositionWorldB = worldB;
                 cp.Distance = d;
                 // validContactDistance: 法線方向に閾値を超えて離れたら破棄。
                 if (d > thr) { if (CollectManifoldStats) StatRefreshDropNormal++; Points.RemoveAt(i); continue; }
                 // 法線成分を除いた残差 (Bullet と同じ射影の取り方) が閾値の2乗を超えたら破棄。
-                var projected = worldA - cp.Normal * d;
+                var projected = worldA + cp.Normal * d;
                 var diff2 = worldB - projected;
                 if (diff2.LengthSquared > thr2) { if (CollectManifoldStats) StatRefreshDropLateral++; Points.RemoveAt(i); continue; }
                 if (CollectManifoldStats) StatRefreshKept++;
@@ -218,7 +223,7 @@ namespace BulletPhysics
                 var cp = Points[i];
                 var worldA = BodyA.WorldTransform.TransformPoint(cp.LocalPointA);
                 var worldB = BodyB.WorldTransform.TransformPoint(cp.LocalPointB);
-                var diff = worldA - worldB;
+                var diff = worldB - worldA;   // 法線は A→B (Issue #4)
                 var d = diff.Dot(cp.Normal);
                 var lateral = diff - cp.Normal * d;
                 if (d > 0.04f || lateral.LengthSquared > 0.04f * 0.04f)
