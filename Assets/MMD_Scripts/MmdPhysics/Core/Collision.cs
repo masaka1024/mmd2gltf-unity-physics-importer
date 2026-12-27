@@ -99,8 +99,11 @@ namespace BulletPhysics
         ///   幻の d はそのまま接触 rhs に載る: NormalBias = -d*erp/dt = 0.2*0.66*60 = 7.9。
         ///   定常窓の接触行の 14% (22/154) がこの幻だった。
         ///   ★この実測は Refresh の符号が逆だった頃のもの (Issue #4 で修正)。逆なら 0.66 の
-        ///     すき間が d = -0.66 に見えるので、この症状は符号の誤りで説明できる可能性がある。
-        ///     修正後にこの番人がまだ要るかは未検証。
+        ///     すき間が d = -0.66 に見える。
+        ///
+        /// ★2026-12-27 既定を OFF にした (Issue #4)。符号を直したあとは OFF でも幻はほとんど出ない。
+        ///   一方 ON だと、箱×箱は 1 ステップに 1 点しか見つからないため、箱を支える残りの角の点が
+        ///   「確認されなかった深い点」として捨てられ、床の箱が沈む (docs/DESIGN.md の SYMDIST 節)。
         ///
         /// ★タスク68 で **鮮度条件つき** に限定した。破棄の対象は
         ///   「そのフレームのナローフェーズに確認されなかった点」だけ (ContactPoint.ConfirmedThisStep)。
@@ -108,7 +111,7 @@ namespace BulletPhysics
         ///   スカート (接触点の **61%** が閾値 0.0109 より深い) を 0.73x -> 0.17x と過減衰させた。
         ///   鮮度条件を入れると、毎フレーム作り直される本物の深い接触は無傷のまま
         ///   滑って取り残された幻だけを殺せる。</summary>
-        public static bool SymmetricBreakingDistance = true;   // ★完全セットv1 で既定ON (2026-08-23)
+        public static bool SymmetricBreakingDistance = false;
 
         // btPersistentManifold::refreshContactPoints の移植。
         // ★Bullet の式は (A - B)·n だが、あちらの法線は B→A。当エンジンは A→B なので
