@@ -283,6 +283,13 @@ GUI に 49 個の調整スライダー（ばね・減衰・ソフトリミット
 > `Assets/MMD_Scripts/MmdPhysics/` へも反映してください（ファイル単位で完全一致させる運用）。
 > 設計判断・実測データ・「試して失敗した記録」はエンジン側リポジトリの `docs/` にあります。
 
+**2026-12-26〜27 の更新** — 同梱エンジンの接触の扱いを 2 か所直しました（[mmd2gltf-cs-physics Issue #4](https://github.com/masaka1024/mmd2gltf-cs-physics/issues/4)）。
+
+- 前のステップから残した接触点の距離の符号が逆で、「すき間」と「重なり」が入れ替わっていたのを直しました
+- 接触点を捨てる独自設定 `SymmetricBreakingDistance` の既定を OFF にしました（ON だと、床に置いた箱が沈むため）
+
+**髪・スカート・ケープの揺れ方が、更新前と変わることがあります。** スカートと髪の比較値は、まだ測り直していません。
+
 エンジン側の配置は `Assets/MmdPhysics/{Core,Pmx,Unity,DevTools}`、こちらは
 `Assets/MMD_Scripts/MmdPhysics/{Core,Pmx,Unity}` です（`DevTools` の 2 ファイルは `Unity/` に置いています。内容は同一）。
 

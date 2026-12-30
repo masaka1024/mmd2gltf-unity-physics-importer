@@ -266,6 +266,16 @@ The bundled `Assets/MMD_Scripts/MmdPhysics/` is a copy of an engine developed in
 > `Assets/MMD_Scripts/MmdPhysics/` here (the two are kept file-for-file identical).
 > Design notes, measurements, and "things we tried that failed" live in the engine repo's `docs/`.
 
+**Update of 2026-12-26/27** — two things were fixed in how the bundled engine handles contacts
+([mmd2gltf-cs-physics Issue #4](https://github.com/masaka1024/mmd2gltf-cs-physics/issues/4)).
+
+- The distance of contact points kept from the previous step had the wrong sign, so gaps and overlaps were swapped
+- The engine-specific setting `SymmetricBreakingDistance`, which discards contact points, is now off by default
+  (when on, boxes resting on the floor sink into it)
+
+**Hair, skirts and capes may move differently than before the update.** The comparison figures
+for skirts and hair have not been measured again yet.
+
 Layout differs slightly: the engine repo uses `Assets/MmdPhysics/{Core,Pmx,Unity,DevTools}`, while here it is
 `Assets/MMD_Scripts/MmdPhysics/{Core,Pmx,Unity}` (the two `DevTools` files sit in `Unity/`; contents are identical).
 
